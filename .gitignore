@@ -1,0 +1,10 @@
+*
+!/.gitignore
+!/.SRCINFO
+!/PKGBUILD
+!*.patch
+!*.install
+!*.md
+!/.github/
+!/.github/workflows/
+!/.github/workflows/release.yaml
