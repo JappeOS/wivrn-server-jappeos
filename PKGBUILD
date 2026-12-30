@@ -8,7 +8,7 @@ pkgname=(
 	lib32-wivrn-server
 )
 pkgver=26.11
-pkgrel=1
+pkgrel=2
 pkgdesc="A wireless Monado-based OpenXR runtime for standalone headsets."
 arch=(x86_64)
 url="https://github.com/WiVRn/WiVRn"
@@ -131,6 +131,15 @@ package_wivrn-server() {
 
 	cd "WiVRn-$pkgver"
 	DESTDIR="$pkgdir" cmake --install build-server
+
+	# WiVRn is managed exclusively by JappeOS.
+    rm -f "$pkgdir/usr/lib/systemd/user/wivrn.service"
+
+    # Do not allow D-Bus activation of the backend.
+    rm -f "$pkgdir/usr/share/dbus-1/services/io.github.wivrn.Server.service"
+
+    # Do not install desktop autostart entries.
+    rm -f "$pkgdir/etc/xdg/autostart/wivrn.desktop"
 
 	mkdir -p $pkgdir/usr/lib/environment.d
 	echo PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1 > $pkgdir/usr/lib/environment.d/wivrn.conf
